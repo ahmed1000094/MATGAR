@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GTop — شحن الألعاب</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0B0B0F;
+  --surface:#151319;
+  --surface-2:#1D1B23;
+  --border:#2A2733;
+  --primary:#E50914;
+  --primary-glow:rgba(229,9,20,.35);
+  --text:#FFFFFF;
+  --text-2:#A1A1AA;
+  --success:#22C55E;
+  --warning:#F5A623;
+  --danger:#EF4444;
+  --radius:16px;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  height:100%;
+  overflow:hidden;
+  position:fixed;
+  width:100%;
+  inset:0;
+}
+
+.mono{
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:.5px;
+}
+
+#app{
+  max-width:520px;
+  margin:0 auto;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+#screenHost{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  min-height:0;
+  height:100%;
+}
+
+a,button{
+  font-family:inherit;
+}
+
+input,select,textarea{
+  font-family:inherit;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:12px;
+  padding:14px 16px;
+  font-size:15px;
+  width:100%;
+  outline:none;
+  transition:border-color .15s;
+}
+
+textarea{
+  resize:vertical;
+  min-height:120px;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:var(--text-2);
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:var(--primary);
+}
+
+label{
+  display:block;
+  font-size:13px;
+  color:var(--text-2);
+  margin:0 0 6px 2px;
+}
+
+.field{
+  margin-bottom:14px;
+}
+
+button{
+  cursor:pointer;
+  border:none;
+}
+
+.btn-primary{
+  background:linear-gradient(180deg,#FF1B26,var(--primary));
+  color:#fff;
+  padding:14px 18px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:15px;
+  width:100%;
+  box-shadow:0 8px 20px var(--primary-glow);
+  transition:transform .1s;
+}
+
+.btn-primary:active{
+  transform:scale(.98);
+}
+
+.btn-primary:disabled{
+  opacity:.55;
+  box-shadow:none;
+}
+
+.btn-ghost{
+  background:transparent;
+  color:var(--text-2);
+  padding:10px;
+  font-size:14px;
+  text-decoration:underline;
+}
+
+.btn-outline{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:12px 16px;
+  border-radius:12px;
+  font-weight:600;
+  font-size:14px;
+  width:100%;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+}
+
+.screen{
+  padding:18px 18px 30px;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 18px 6px;
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:5;
+  min-height:60px;
+  flex-shrink:0;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:1px;
+  font-weight:800;
+  font-size:24px;
+  direction:ltr;
+}
+
+.brand span{
+  color:var(--primary);
+}
+
+.icon-btn{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text);
+  position:relative;
+  flex-shrink:0;
+}
+
+.icon-btn svg{
+  width:20px;
+  height:20px;
+}
+
+.dot-badge{
+  position:absolute;
+  top:-4px;
+  left:-4px;
+  background:var(--primary);
+  color:#fff;
+  font-size:10px;
+  min-width:16px;
+  height:16px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 3px;
+  font-weight:700;
+}
+
+.greet{
+  padding:4px 18px 14px;
+  color:var(--text-2);
+  font-size:14px;
+}
+
+.greet b{
+  color:var(--text);
+}
+
+.search-wrap{
+  padding:0 18px 16px;
+}
+
+.search-wrap input{
+  background:var(--surface);
+}
+
+.section-title{
+  padding:0 18px;
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  padding:0 18px 22px;
+}
+
+.game-tile{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:10px 6px 12px;
+  color:var(--text);
+  transition:transform .1s;
+}
+
+.game-tile:active{
+  transform:scale(.95);
+}
+
+.game-tile img{
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  object-fit:cover;
+  background:var(--surface-2);
+}
+
+.game-tile .name{
+  font-size:12px;
+  font-weight:600;
+  line-height:1.3;
+  color:#fff;
+}
+
+.recent-list{
+  padding:0 18px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.order-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  color:var(--text);
+  text-align:right;
+  width:100%;
+}
+
+.order-row img{
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  object-fit:cover;
+  background:var(--surface-2);
+  flex-shrink:0;
+}
+
+.order-row .meta{
+  flex:1;
+  min-width:0;
+}
+
+.order-row .meta .t1{
+  font-size:14px;
+  font-weight:700;
+}
+
+.order-row .meta .t2{
+  font-size:12px;
+  color:var(--text-2);
+  margin-top:2px;
+}
+
+.badge{
+  font-size:11px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.badge.pending{
+  background:rgba(245,166,35,.15);
+  color:var(--warning);
+}
+
+.badge.completed{
+  background:rgba(34,197,94,.15);
+  color:var(--success);
+}
+
+.badge.rejected{
+  background:rgba(239,68,68,.15);
+  color:var(--danger);
+}
+
+.empty{
+  color:var(--text-2);
+  font-size:13px;
+  text-align:center;
+  padding:30px 20px;
+}
+
+.game-hero{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:8px 18px 18px;
+}
+
+.game-hero img{
+  width:70px;
+  height:70px;
+  border-radius:16px;
+  object-fit:cover;
+  background:var(--surface-2);
+  flex-shrink:0;
+}
+
+.game-hero .title{
+  font-size:19px;
+  font-weight:800;
+}
+
+.game-hero .desc{
+  color:var(--text-2);
+  font-size:13px;
+  margin-top:3px;
+}
+
+.pkg-list{
+  padding:0 18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.pkg-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+  text-align:right;
+  color:#fff;
+  width:100%;
+}
+
+.pkg-row .name{
+  font-weight:700;
+  font-size:15px;
+  color:#fff;
+}
+
+.pkg-row .price{
+  font-weight:800;
+  color:var(--primary);
+  font-size:15px;
+}
+
+.price-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--surface-2);
+  border-radius:12px;
+  padding:14px 16px;
+  margin:10px 0 18px;
+  border:1px dashed var(--border);
+}
+
+.price-box .total{
+  font-size:20px;
+  font-weight:800;
+  color:var(--primary);
+}
+
+.code-chip{
+  display:inline-block;
+  background:var(--surface-2);
+  border:1px dashed var(--border);
+  border-radius:10px;
+  padding:6px 12px;
+  font-size:14px;
+  letter-spacing:1.5px;
+  color:var(--primary);
+}
+
+.timeline{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin:18px 0;
+}
+
+.tl-step{
+  display:flex;
+  gap:12px;
+}
+
+.tl-dot-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.tl-dot{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--border);
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.tl-dot.active{
+  background:var(--primary);
+  box-shadow:0 0 0 4px var(--primary-glow);
+}
+
+.tl-line{
+  width:2px;
+  flex:1;
+  background:var(--border);
+  min-height:28px;
+}
+
+.tl-line.active{
+  background:var(--primary);
+}
+
+.tl-body{
+  padding-bottom:22px;
+}
+
+.tl-title{
+  font-size:14px;
+  font-weight:700;
+}
+
+.payment-hero{
+  background:linear-gradient(135deg, rgba(229,9,20,.15), rgba(229,9,20,.05));
+  border:1px solid rgba(229,9,20,.3);
+  border-radius:20px;
+  padding:24px 20px;
+  text-align:center;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.payment-icon{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:rgba(229,9,20,.15);
+  border:2px solid rgba(229,9,20,.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 16px;
+  font-size:32px;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(229,9,20,.4);}
+  50%{box-shadow:0 0 0 15px rgba(229,9,20,0);}
+}
+
+.payment-title{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.payment-sub{
+  color:var(--text-2);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.payment-number{
+  margin:20px 0;
+  background:var(--surface-2);
+  border:2px dashed var(--primary);
+  border-radius:16px;
+  padding:20px 16px;
+}
+
+.payment-number .label{
+  color:var(--text-2);
+  font-size:12px;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.payment-number .number{
+  font-family:'JetBrains Mono',monospace;
+  direction:ltr;
+  font-size:28px;
+  font-weight:800;
+  color:var(--primary);
+  letter-spacing:2px;
+  text-shadow:0 0 20px var(--primary-glow);
+}
+
+.copy-btn{
+  margin-top:12px;
+  background:var(--surface);
+  border:1px solid var(--primary);
+  color:var(--primary);
+  border-radius:10px;
+  padding:10px 20px;
+  font-size:13px;
+  font-weight:700;
+  transition:all .2s;
+}
+
+.copy-btn:active{
+  background:var(--primary);
+  color:#fff;
+}
+
+.warning-box{
+  background:rgba(245,166,35,.08);
+  border:1px solid rgba(245,166,35,.25);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:20px;
+  font-size:12px;
+  color:var(--warning);
+  line-height:1.8;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.warning-box .icon{
+  font-size:24px;
+  flex-shrink:0;
+}
+
+.order-info{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--surface-2);
+  border-radius:12px;
+  padding:12px 16px;
+  margin-bottom:12px;
+}
+
+.order-info .label{
+  color:var(--text-2);
+  font-size:13px;
+}
+
+.order-info .value{
+  font-weight:700;
+  font-size:14px;
+  color:var(--text);
+}
+
+.total-box{
+  background:linear-gradient(135deg, var(--surface-2), var(--surface));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:20px;
+}
+
+.total-box .label{
+  color:var(--text-2);
+  font-size:14px;
+  margin-bottom:4px;
+}
+
+.total-box .amount{
+  font-size:32px;
+  font-weight:800;
+  color:var(--primary);
+  text-shadow:0 0 20px var(--primary-glow);
+}
+
+.input-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+}
+
+.input-card .field{
+  margin-bottom:16px;
+}
+
+.input-card label{
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+}
+
+.input-card input{
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  font-size:16px;
+  transition:all .2s;
+}
+
+.input-card input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--primary-glow);
+}
+
+.telegram-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:rgba(0,136,204,.1);
+  border:1px solid rgba(0,136,204,.3);
+  border-radius:12px;
+  padding:12px;
+  margin-top:12px;
+  color:#0088cc;
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  width:100%;
+}
+
+.help-options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.help-option{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  color:var(--text);
+  text-align:right;
+  width:100%;
+  transition:all .2s;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.help-option:active{
+  border-color:var(--primary);
+  transform:scale(.98);
+}
+
+.help-option .icon{
+  font-size:24px;
+  flex-shrink:0;
+}
+
+.help-option .text{
+  flex:1;
+}
+
+.help-option .title{
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:2px;
+}
+
+.help-option .desc{
+  font-size:12px;
+  color:var(--text-2);
+}
+
+.auth-wrap{
+  padding:60px 24px 30px;
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+.auth-logo{
+  text-align:center;
+  font-size:32px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.auth-logo span{
+  color:var(--primary);
+}
+
+.auth-sub{
+  text-align:center;
+  color:var(--text-2);
+  font-size:13px;
+  margin-bottom:34px;
+}
+
+.tabs{
+  display:flex;
+  background:var(--surface-2);
+  border-radius:12px;
+  padding:4px;
+  margin-bottom:24px;
+}
+
+.tab{
+  flex:1;
+  text-align:center;
+  padding:10px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--text-2);
+  background:transparent;
+}
+
+.tab.active{
+  background:var(--primary);
+  color:#fff;
+}
+
+.error-msg{
+  color:var(--danger);
+  font-size:13px;
+  margin:-6px 0 12px;
+  min-height:16px;
+}
+
+.toast{
+  position:fixed;
+  bottom:96px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:12px 20px;
+  border-radius:12px;
+  font-size:13px;
+  z-index:100;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  max-width:90%;
+  text-align:center;
+}
+
+.bottom-nav{
+  position:relative;
+  z-index:20;
+  background:rgba(11,11,15,.95);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+}
+
+.bottom-nav .inner{
+  max-width:520px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-around;
+  padding:8px 6px 10px;
+}
+
+.nav-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  color:var(--text-2);
+  font-size:11px;
+  font-weight:600;
+  padding:6px 10px;
+  border-radius:10px;
+  background:transparent;
+}
+
+.nav-item.active{
+  color:var(--primary);
+}
+
+.nav-item svg{
+  width:21px;
+  height:21px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+<div id="toast-host"></div>
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  sendPasswordResetEmail,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  addDoc,
+  updateDoc,
+  collection,
+  query,
+  where,
+  onSnapshot,
+  serverTimestamp,
+  limit
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZYWgpOiitToi6mnymd3oNSg7w9GYTMNg",
+  authDomain: "movies-cd6fa.firebaseapp.com",
+  databaseURL: "https://movies-cd6fa-default-rtdb.firebaseio.com",
+  projectId: "movies-cd6fa",
+  storageBucket: "movies-cd6fa.firebasestorage.app",
+  messagingSenderId: "354856502754",
+  appId: "1:354856502754:web:419c170b9290d960c7e5bb",
+  measurementId: "G-9QVTJQFXEC"
+};
+
+const TELEGRAM_BOT_TOKEN = "8174405096:AAGEVyPS-dUGt8i4uIrsRL-RudoeqgKBBTQ";
+const TELEGRAM_CHAT_ID = "6154072153";
+const HELP_BOT_TOKEN = "8979545244:AAHlCW3i3mjyabPXJsQz7_U1UhVGHY6aba0";
+const HELP_CHAT_ID = "6154072153";
+const PAYMENT_NUMBER = "01099007432";
+const TELEGRAM_CHANNEL_URL = "https://t.me/+6154072153";
+
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+const app = document.getElementById('app');
+
+let state = {
+  user:null,
+  profile:null,
+  view:'home',
+  games:[],
+  currentGame:null,
+  currentPkg:null,
+  orders:[],
+  notifications:[],
+  pendingPayment:null,
+  unsubOrders:null,
+  unsubNotifs:null,
+  unsubGames:null,
+  unsubPackages:null
+};
+
+function saveDraft(key,data){
+  try{
+    localStorage.setItem('gtop_draft_'+key, JSON.stringify(data));
+  }catch(e){}
+}
+
+function loadDraft(key){
+  try{
+    const raw = localStorage.getItem('gtop_draft_'+key);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){
+    return null;
+  }
+}
+
+function clearDraft(key){
+  try{
+    localStorage.removeItem('gtop_draft_'+key);
+  }catch(e){}
+}
+
+function toast(msg){
+  const host = document.getElementById('toast-host');
+  const t = document.createElement('div');
+  t.className='toast';
+  t.textContent=msg;
+  host.appendChild(t);
+  setTimeout(()=>{ t.remove(); },2600);
+}
+
+function svg(name){
+  const icons={
+    home: '<path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path>',
+    orders: '<rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h4"></path>',
+    bell: '<path d="M6 8a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"></path><path d="M10 21a2 2 0 0 0 4 0"></path>',
+    user: '<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"></path>',
+    grid: '<rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect>'
+  };
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]||''}</svg>`;
+}
+
+function renderAuth(){
+  app.innerHTML = `
+    <div class="auth-wrap">
+      <div class="auth-logo">G<span>Top</span></div>
+      <div class="auth-sub">منصة شحن الألعاب والخدمات الرقمية</div>
+      <div class="tabs">
+        <button class="tab active" id="tabLogin">تسجيل الدخول</button>
+        <button class="tab" id="tabRegister">إنشاء حساب</button>
+      </div>
+      <div id="authForm"></div>
+    </div>
+  `;
+
+  const formHost = document.getElementById('authForm');
+
+  function drawLogin(){
+    formHost.innerHTML = `
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <input id="email" type="email" placeholder="example@mail.com">
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input id="password" type="password" placeholder="••••••••">
+      </div>
+      <div class="error-msg" id="err"></div>
+      <button class="btn-primary" id="doLogin">تسجيل الدخول</button>
+      <button class="btn-ghost" id="forgot" style="width:100%;margin-top:10px;">نسيت كلمة المرور؟</button>
+    `;
+
+    document.getElementById('doLogin').onclick = async()=>{
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const errEl = document.getElementById('err');
+      errEl.textContent='';
+      
+      if(!email || !password){
+        errEl.textContent = 'من فضلك أدخل البريد وكلمة المرور';
+        return;
+      }
+      
+      try{
+        await signInWithEmailAndPassword(auth, email, password);
+      }catch(e){
+        errEl.textContent = translateAuthError(e.code);
+      }
+    };
+
+    document.getElementById('forgot').onclick = async()=>{
+      const email = document.getElementById('email').value.trim();
+      if(!email){
+        toast('اكتب بريدك الإلكتروني أولاً');
+        return;
+      }
+      try{
+        await sendPasswordResetEmail(auth, email);
+        toast('تم إرسال رابط إعادة التعيين إلى بريدك');
+      }catch(e){
+        toast('تعذر إرسال الرابط، تحقق من البريد');
+      }
+    };
+  }
+
+  function drawRegister(){
+    formHost.innerHTML = `
+      <div class="field">
+        <label>الاسم</label>
+        <input id="name" placeholder="اسمك الكامل">
+      </div>
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <input id="email" type="email" placeholder="example@mail.com">
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input id="password" type="password" placeholder="••••••••">
+      </div>
+      <div class="field">
+        <label>تأكيد كلمة المرور</label>
+        <input id="password2" type="password" placeholder="••••••••">
+      </div>
+      <div class="error-msg" id="err"></div>
+      <button class="btn-primary" id="doRegister">إنشاء الحساب</button>
+    `;
+
+    document.getElementById('doRegister').onclick = async()=>{
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const password2 = document.getElementById('password2').value;
+      const errEl = document.getElementById('err');
+      errEl.textContent='';
+
+      if(!name || !email || !password){
+        errEl.textContent = 'من فضلك أكمل جميع الحقول';
+        return;
+      }
+      if(password !== password2){
+        errEl.textContent = 'كلمتا المرور غير متطابقتين';
+        return;
+      }
+      if(password.length < 6){
+        errEl.textContent = 'كلمة المرور يجب ألا تقل عن 6 أحرف';
+        return;
+      }
+
+      try{
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, {displayName:name});
+        await setDoc(doc(db,'users',cred.user.uid), {
+          uid:cred.user.uid,
+          name,
+          email,
+          createdAt:serverTimestamp(),
+          status:'active'
+        });
+      }catch(e){
+        errEl.textContent = translateAuthError(e.code);
+      }
+    };
+  }
+
+  document.getElementById('tabLogin').onclick=()=>{
+    document.getElementById('tabLogin').classList.add('active');
+    document.getElementById('tabRegister').classList.remove('active');
+    drawLogin();
+  };
+
+  document.getElementById('tabRegister').onclick=()=>{
+    document.getElementById('tabRegister').classList.add('active');
+    document.getElementById('tabLogin').classList.remove('active');
+    drawRegister();
+  };
+
+  drawLogin();
+}
+
+function translateAuthError(code){
+  const map={
+    'auth/invalid-email': 'البريد الإلكتروني غير صحيح',
+    'auth/user-not-found': 'لا يوجد حساب بهذا البريد',
+    'auth/wrong-password': 'كلمة المرور غير صحيحة',
+    'auth/invalid-credential': 'بيانات الدخول غير صحيحة',
+    'auth/email-already-in-use': 'هذا البريد مستخدم بالفعل',
+    'auth/weak-password': 'كلمة المرور ضعيفة جداً'
+  };
+  return map[code] || 'حدث خطأ، حاول مرة أخرى';
+}
+
+function renderShell(){
+  app.innerHTML = `
+    <div id="screenHost"></div>
+    <div class="bottom-nav">
+      <div class="inner">
+        <button class="nav-item" data-v="home">
+          ${svg('home')}
+          <span>الرئيسية</span>
+        </button>
+        <button class="nav-item" data-v="games">
+          ${svg('grid')}
+          <span>الألعاب</span>
+        </button>
+        <button class="nav-item" data-v="orders">
+          ${svg('orders')}
+          <span>طلباتي</span>
+        </button>
+        <button class="nav-item" data-v="notifs">
+          ${svg('bell')}
+          <span>الإشعارات</span>
+        </button>
+        <button class="nav-item" data-v="account">
+          ${svg('user')}
+          <span>حسابي</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('.nav-item').forEach(btn=>{
+    btn.onclick=()=>{
+      setView(btn.dataset.v);
+    };
+  });
+
+  setView('home');
+  listenGames();
+  listenOrders();
+  listenNotifications();
+}
+
+function setView(v,payload){
+  state.view=v;
+
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    b.classList.toggle('active', b.dataset.v===v);
+  });
+
+  const host = document.getElementById('screenHost');
+  if(!host) return;
+
+  if(v==='home') renderHome(host);
+  else if(v==='games') renderGamesList(host);
+  else if(v==='orders') renderOrders(host);
+  else if(v==='notifs') renderNotifs(host);
+  else if(v==='account') renderAccount(host);
+  else if(v==='gameDetail') renderGameDetail(host,payload);
+  else if(v==='orderForm') renderOrderForm(host,payload);
+  else if(v==='payment') renderPayment(host,payload);
+  else if(v==='orderDetail') renderOrderDetail(host,payload);
+  else if(v==='help') renderHelp(host);
+  else if(v==='helpForm') renderHelpForm(host,payload);
+
+  host.scrollTop = 0;
+}
+
+function listenGames(){
+  if(state.unsubGames) state.unsubGames();
+  
+  const q = query(collection(db,'games'), where('status','==','active'));
+  
+  state.unsubGames = onSnapshot(q, snap=>{
+    state.games = snap.docs.map(d=>({id:d.id, ...d.data()}))
+      .sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0));
+    
+    if(state.view==='home') renderHome(document.getElementById('screenHost'));
+    if(state.view==='games') renderGamesList(document.getElementById('screenHost'));
+  }, err=>{
+    console.error('GAMES ERROR:', err);
+  });
+}
+
+function listenOrders(){
+  if(state.unsubOrders) state.unsubOrders();
+  if(!state.user) return;
+
+  const q = query(collection(db,'orders'), where('userId','==',state.user.uid), limit(50));
+  
+  state.unsubOrders = onSnapshot(q, snap=>{
+    state.orders = snap.docs.map(d=>({id:d.id, ...d.data()}))
+      .sort((a,b)=>{
+        const dateA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const dateB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return dateB-dateA;
+      });
+    
+    if(state.view==='orders'){
+      renderOrders(document.getElementById('screenHost'));
+    }
+    if(state.view==='home'){
+      renderHome(document.getElementById('screenHost'));
+    }
+  }, err=>{
+    console.error('ORDERS ERROR:', err);
+  });
+}
+
+function listenNotifications(){
+  if(state.unsubNotifs) state.unsubNotifs();
+  if(!state.user) return;
+
+  const q = query(collection(db,'notifications'), where('userId','==',state.user.uid), limit(50));
+  
+  state.unsubNotifs = onSnapshot(q, snap=>{
+    state.notifications = snap.docs.map(d=>({id:d.id, ...d.data()}))
+      .sort((a,b)=>{
+        const dateA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const dateB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return dateB-dateA;
+      });
+    
+    if(state.view==='notifs'){
+      renderNotifs(document.getElementById('screenHost'));
+    }
+    updateBellBadge();
+  }, err=>{
+    console.error('NOTIFICATIONS ERROR:', err);
+  });
+}
+
+function updateBellBadge(){
+  const badge = document.getElementById('bellBadge');
+  if(!badge) return;
+  
+  const unread = state.notifications.filter(n=>!n.read).length;
+  badge.textContent = unread;
+  badge.style.display = unread>0 ? 'flex' : 'none';
+}
+
+async function markAllNotificationsRead(){
+  const unread = state.notifications.filter(n=>!n.read);
+  if(!unread.length) return;
+
+  unread.forEach(n=>{ n.read=true; });
+  updateBellBadge();
+
+  try{
+    await Promise.all(unread.map(n=> 
+      updateDoc(doc(db,'notifications',n.id), {read:true})
+    ));
+  }catch(e){
+    console.warn('mark read failed', e);
+  }
+}
+
+function renderHome(host){
+  const name = state.profile?.name || 'صديقنا';
+  const recent = state.orders.slice(0,3);
+
+  host.innerHTML = `
+    <div class="topbar">
+      <div class="brand">G<span>Top</span></div>
+      <button class="icon-btn" id="bellBtn">
+        ${svg('bell')}
+        <span class="dot-badge" id="bellBadge" style="display:none">0</span>
+      </button>
+    </div>
+    <div class="greet">أهلاً، <b>${escapeHtml(name)}</b> 👋</div>
+    <div class="search-wrap">
+      <input id="searchInput" placeholder="ابحث عن لعبة...">
+    </div>
+    <div class="section-title">الألعاب المتاحة</div>
+    <div class="games-grid" id="gamesGrid">
+      ${gamesGridHtml(state.games)}
+    </div>
+    <div class="section-title">آخر عمليات الشحن</div>
+    <div class="recent-list" id="recentList">
+      ${recent.length ? recent.map(orderRowHtml).join('') : '<div class="empty">لا توجد عمليات شحن بعد</div>'}
+    </div>
+  `;
+
+  bindGameTiles(host);
+  bindOrderRows(host);
+
+  document.getElementById('bellBtn').onclick=()=>{
+    setView('notifs');
+  };
+
+  document.getElementById('searchInput').oninput=(e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    const filtered = state.games.filter(g => (g.name||'').toLowerCase().includes(q));
+    document.getElementById('gamesGrid').innerHTML = gamesGridHtml(filtered);
+    bindGameTiles(host);
+  };
+
+  updateBellBadge();
+}
+
+function renderGamesList(host){
+  host.innerHTML = `
+    <div class="topbar">
+      <div class="brand">G<span>Top</span></div>
+    </div>
+    <div class="section-title">كل الألعاب</div>
+    <div class="search-wrap">
+      <input id="searchInput2" placeholder="ابحث عن لعبة...">
+    </div>
+    <div class="games-grid" id="gamesGrid2">
+      ${gamesGridHtml(state.games)}
+    </div>
+  `;
+
+  bindGameTiles(host, 'gamesGrid2');
+
+  document.getElementById('searchInput2').oninput=(e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    const filtered = state.games.filter(g => (g.name||'').toLowerCase().includes(q));
+    document.getElementById('gamesGrid2').innerHTML = gamesGridHtml(filtered);
+    bindGameTiles(host, 'gamesGrid2');
+  };
+}
+
+function gamesGridHtml(list){
+  if(!list.length){
+    return '<div class="empty">لا توجد ألعاب متاحة حالياً</div>';
+  }
+  
+  return list.map(g=>`
+    <button class="game-tile" data-id="${g.id}">
+      <img src="${g.image || placeholderImg(g.name)}" alt="${escapeHtml(g.name||'')}" loading="lazy">
+      <div class="name">${escapeHtml(g.name||'')}</div>
+    </button>
+  `).join('');
+}
+
+function placeholderImg(name){
+  return `https://via.placeholder.com/120/1D1B23/E50914?text=${encodeURIComponent((name||'G')[0])}`;
+}
+
+function bindGameTiles(host, gridId){
+  host.querySelectorAll('.game-tile').forEach(btn=>{
+    btn.onclick=()=>{
+      const g = state.games.find(x=>x.id===btn.dataset.id);
+      if(g) setView('gameDetail', g);
+    };
+  });
+}
+
+function orderRowHtml(o){
+  const st = o.orderStatus || 'pending';
+  const label = st === 'completed' ? 'تم الشحن' : st === 'rejected' ? 'مرفوض' : 'قيد المعالجة';
+  const game = state.games.find(g => g.id === o.gameId);
+  const image = game?.image || placeholderImg(o.gameName);
+
+  return `
+    <button class="order-row" data-id="${o.id}">
+      <img src="${escapeHtml(image)}" alt="${escapeHtml(o.gameName || '')}" loading="lazy" onerror="this.onerror=null;this.src='${placeholderImg(o.gameName)}';">
+      <div class="meta">
+        <div class="t1">${escapeHtml(o.gameName || '')} — ${escapeHtml(o.packageName || '')}</div>
+        <div class="t2">${escapeHtml(o.orderId || '')}</div>
+      </div>
+      <span class="badge ${st}">${label}</span>
+    </button>
+  `;
+}
+
+function bindOrderRows(host){
+  host.querySelectorAll('.order-row').forEach(btn=>{
+    btn.onclick=()=>{
+      const o = state.orders.find(x=>x.id===btn.dataset.id);
+      if(o) setView('orderDetail', o);
+    };
+  });
+}
+
+function renderGameDetail(host, game){
+  state.currentGame = game;
+  const packagesHost = 'pkgList';
+
+  host.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" id="backBtn">→</button>
+      <div class="brand">G<span>Top</span></div>
+      <span></span>
+    </div>
+    <div class="game-hero">
+      <img src="${game.image || placeholderImg(game.name)}">
+      <div>
+        <div class="title">${escapeHtml(game.name||'')}</div>
+        <div class="desc">${escapeHtml(game.description||'')}</div>
+      </div>
+    </div>
+    <div class="section-title">الباقات المتاحة</div>
+    <div class="pkg-list" id="${packagesHost}">
+      <div class="center-loader">جارِ التحميل...</div>
+    </div>
+  `;
+
+  document.getElementById('backBtn').onclick=()=>{
+    setView('home');
+  };
+
+  if(state.unsubPackages) state.unsubPackages();
+
+  const q = query(collection(db,'packages'), where('gameId','==',game.id), where('status','==','active'));
+  
+  state.unsubPackages = onSnapshot(q, snap=>{
+    const pkgs = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    const el = document.getElementById(packagesHost);
+    if(!el) return;
+
+    el.innerHTML = pkgs.length ? pkgs.map(p=>`
+      <button class="pkg-row" data-id="${p.id}">
+        <span class="price">${p.price} جنيه</span>
+        <span class="name">${escapeHtml(p.name||'')}</span>
+      </button>
+    `).join('') : '<div class="empty">لا توجد باقات متاحة لهذه اللعبة حالياً</div>';
+
+    el.querySelectorAll('.pkg-row').forEach(btn=>{
+      btn.onclick=()=>{
+        const pkg = pkgs.find(x=>x.id===btn.dataset.id);
+        setView('orderForm', {game, pkg});
+      };
+    });
+  });
+}
+
+function renderOrderForm(host, {game, pkg}){
+  host.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" id="backBtn">→</button>
+      <div class="brand">G<span>Top</span></div>
+      <span></span>
+    </div>
+    <div class="screen">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="font-weight:700;margin-bottom:4px;">${escapeHtml(game.name)}</div>
+        <div style="color:var(--text-2);font-size:13px;">${escapeHtml(pkg.name)}</div>
+      </div>
+      <div class="field">
+        <label>Player ID (10 أرقام فقط)</label>
+        <input id="playerId" inputmode="numeric" maxlength="10" placeholder="أدخل معرف اللاعب">
+      </div>
+      <div class="field">
+        <label>طريقة الدفع</label>
+        <select id="payMethod">
+          <option value="wallet">محفظة إلكترونية</option>
+        </select>
+      </div>
+      <div class="price-box">
+        <span style="color:var(--text-2);font-size:14px;">الإجمالي</span>
+        <span class="total">${pkg.price} جنيه</span>
+      </div>
+      <div class="error-msg" id="err"></div>
+      <button class="btn-primary" id="submitOrder">إتمام الطلب</button>
+    </div>
+  `;
+
+  document.getElementById('backBtn').onclick=()=>{
+    setView('gameDetail', game);
+  };
+
+  const draftKey = `order_${game.id}_${pkg.id}`;
+  const savedDraft = loadDraft(draftKey);
+
+  if(savedDraft){
+    if(savedDraft.playerId) document.getElementById('playerId').value = savedDraft.playerId;
+    if(savedDraft.payMethod) document.getElementById('payMethod').value = savedDraft.payMethod;
+  }
+
+  const saveOrderDraft = ()=>{
+    saveDraft(draftKey, {
+      playerId: document.getElementById('playerId').value,
+      payMethod: document.getElementById('payMethod').value
+    });
+  };
+
+  document.getElementById('playerId').oninput = (e)=>{
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,10);
+    saveOrderDraft();
+  };
+
+  document.getElementById('payMethod').onchange = saveOrderDraft;
+
+  document.getElementById('submitOrder').onclick = async()=>{
+    const playerId = document.getElementById('playerId').value.trim();
+    const payMethod = document.getElementById('payMethod').value;
+    const errEl = document.getElementById('err');
+
+    if(!playerId){
+      errEl.textContent = 'من فضلك أدخل Player ID';
+      return;
+    }
+    if(!/^\d{10}$/.test(playerId)){
+      errEl.textContent = 'الـ Player ID يجب أن يكون 10 أرقام فقط';
+      return;
+    }
+
+    errEl.textContent='';
+    const submitBtn = document.getElementById('submitOrder');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'جارِ إنشاء الطلب...';
+
+    try{
+      const orderCode = generateOrderCode();
+      const orderData = {
+        orderId: orderCode,
+        userId: state.user.uid,
+        userName: state.profile?.name || state.user.email,
+        userEmail: state.user.email,
+        gameId: game.id,
+        gameName: game.name,
+        gameImage: game.image || '',
+        packageId: pkg.id,
+        packageName: pkg.name,
+        packageImage: pkg.image || pkg.icon || pkg.packageImage || '',
+        amount: pkg.amount || null,
+        playerId,
+        price: pkg.price,
+        paymentMethod: payMethod,
+        paymentNumber: PAYMENT_NUMBER,
+        paymentStatus: 'awaiting_payment',
+        paymentSenderNumber: '',
+        paymentSubmittedAt: null,
+        orderStatus: 'pending',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        completedAt: null,
+        completedBy: null,
+        adminNote: ''
+      };
+
+      const ref = await addDoc(collection(db,'orders'), orderData);
+
+      await addDoc(collection(db,'notifications'), {
+        userId: state.user.uid,
+        title: 'تم إنشاء طلبك',
+        message: `طلبك ${orderCode} تم إنشاؤه، يرجى إتمام الدفع وإرسال رقم التحويل.`,
+        orderId: ref.id,
+        read: false,
+        createdAt: serverTimestamp()
+      });
+
+      state.pendingPayment = {
+        firebaseId: ref.id,
+        orderId: orderCode,
+        gameName: game.name,
+        packageName: pkg.name,
+        price: pkg.price,
+        playerId,
+        gameImage: game.image || ''
+      };
+
+      clearDraft(draftKey);
+      setView('payment', state.pendingPayment);
+    }catch(e){
+      console.error(e);
+      errEl.textContent = 'حدث خطأ أثناء إرسال الطلب، حاول مرة أخرى';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'إتمام الطلب';
+    }
+  };
+}
+
+function renderPayment(host, payment){
+  if(!payment){
+    setView('orders');
+    return;
+  }
+
+  host.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" id="backPayment">→</button>
+      <div class="brand">G<span>Top</span></div>
+      <span></span>
+    </div>
+    <div class="screen">
+      <div class="payment-hero">
+        <div class="payment-icon">💳</div>
+        <div class="payment-title">إتمام الدفع</div>
+        <div class="payment-sub">
+          تم إنشاء طلبك بنجاح<br>
+          قم بتحويل المبلغ المطلوب لإتمام عملية الشحن
+        </div>
+        <div class="payment-number">
+          <div class="label">رقم المحفظة للتحويل</div>
+          <div class="number">${PAYMENT_NUMBER}</div>
+          <button class="copy-btn" id="copyPaymentNumber">📋 نسخ الرقم</button>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <span class="icon">⚠️</span>
+        <span>بعد التحويل، اكتب رقم الهاتف الذي قمت بالتحويل منه بشكل صحيح للمراجعة</span>
+      </div>
+
+      <div class="order-info">
+        <span class="label">رقم الطلب</span>
+        <span class="value mono">${escapeHtml(payment.orderId)}</span>
+      </div>
+
+      <div class="order-info">
+        <span class="label">اللعبة</span>
+        <span class="value">${escapeHtml(payment.gameName || '')}</span>
+      </div>
+
+      <div class="order-info">
+        <span class="label">الباقة</span>
+        <span class="value">${escapeHtml(payment.packageName || '')}</span>
+      </div>
+
+      <div class="total-box">
+        <div class="label">المبلغ المطلوب تحويله</div>
+        <div class="amount">${payment.price} <span style="font-size:16px;">جنيه</span></div>
+      </div>
+
+      <div class="input-card">
+        <div class="field" style="margin-bottom:16px;">
+          <label>الرقم الذي حوّلت منه</label>
+          <input id="senderNumber" type="tel" inputmode="numeric" maxlength="11" placeholder="مثال: 01012345678">
+          <div style="font-size:11px;color:var(--text-2);margin-top:6px;">يجب أن يكون رقم مصري مكون من 11 رقم</div>
+        </div>
+        <div id="paymentError" class="error-msg"></div>
+        <button class="btn-primary" id="confirmPayment">✅ تأكيد الدفع</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('backPayment').onclick=()=>{
+    setView('orderDetail', state.orders.find(o=>o.id===payment.firebaseId) || payment);
+  };
+
+  const paymentDraftKey = `payment_${payment.firebaseId}`;
+  const savedPaymentDraft = loadDraft(paymentDraftKey);
+
+  if(savedPaymentDraft && savedPaymentDraft.senderNumber){
+    document.getElementById('senderNumber').value = savedPaymentDraft.senderNumber;
+  }
+
+  document.getElementById('copyPaymentNumber').onclick = async()=>{
+    try{
+      await navigator.clipboard.writeText(PAYMENT_NUMBER);
+      toast('تم نسخ رقم الدفع');
+    }catch(e){
+      toast('رقم الدفع: ' + PAYMENT_NUMBER);
+    }
+  };
+
+  document.getElementById('senderNumber').oninput = (e)=>{
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,11);
+    saveDraft(paymentDraftKey, {senderNumber: e.target.value});
+  };
+
+  document.getElementById('confirmPayment').onclick = async()=>{
+    const senderNumber = document.getElementById('senderNumber').value.trim();
+    const error = document.getElementById('paymentError');
+    const btn = document.getElementById('confirmPayment');
+
+    error.textContent='';
+
+    if(!senderNumber){
+      error.textContent = 'من فضلك أدخل الرقم الذي حوّلت منه';
+      return;
+    }
+
+    if(!/^01[0-2,5][0-9]{8}$/.test(senderNumber)){
+      error.textContent = 'من فضلك أدخل رقم هاتف مصري صحيح مكون من 11 رقم';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'جارِ تأكيد الدفع...';
+
+    try{
+      await updateDoc(doc(db,'orders',payment.firebaseId), {
+        paymentSenderNumber: senderNumber,
+        paymentStatus: 'submitted',
+        paymentSubmittedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+
+      await addDoc(collection(db,'notifications'), {
+        userId: state.user.uid,
+        title: 'تم إرسال بيانات الدفع',
+        message: `تم استلام رقم التحويل لطلبك ${payment.orderId}، وسيتم مراجعته من الإدارة.`,
+        orderId: payment.firebaseId,
+        read: false,
+        createdAt: serverTimestamp()
+      });
+
+      // إرسال للتيليجرام بدون await
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: '💰 تأكيد شحن\n\n' +
+            'الطلب: ' + payment.orderId + '\n' +
+            'العميل: ' + (state.profile?.name || '') + '\n' +
+            'البريد: ' + (state.user.email || '') + '\n' +
+            'اللعبة: ' + (payment.gameName || '') + '\n' +
+            'الباقة: ' + (payment.packageName || '') + '\n' +
+            'Player ID: ' + (payment.playerId || '') + '\n' +
+            'المبلغ: ' + payment.price + ' جنيه\n' +
+            '📱 الرقم الذي حوّل منه: ' + senderNumber + '\n' +
+            '📲 رقم الدفع: ' + PAYMENT_NUMBER,
+          parse_mode:'HTML'
+        })
+      }).catch(err => console.log('Telegram error:', err));
+
+      toast('تم إرسال بيانات الدفع بنجاح');
+      clearDraft(paymentDraftKey);
+
+      const localOrder = state.orders.find(o=>o.id===payment.firebaseId);
+      if(localOrder){
+        localOrder.paymentSenderNumber = senderNumber;
+        localOrder.paymentStatus = 'submitted';
+      }
+
+      setTimeout(()=>{
+        const updatedOrder = state.orders.find(o=>o.id===payment.firebaseId);
+        if(updatedOrder){
+          setView('orderDetail', updatedOrder);
+        }else{
+          setView('orders');
+        }
+      },700);
+    }catch(e){
+      console.error('PAYMENT ERROR:', e);
+      error.textContent = 'حدث خطأ أثناء إرسال بيانات الدفع';
+      btn.disabled = false;
+      btn.textContent = 'تأكيد الدفع';
+    }
+  };
+}
+
+function generateOrderCode(){
+  const d = new Date();
+  const ymd = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const rand = String(Math.floor(100000 + Math.random()*900000));
+  return `GT-${ymd}-${rand}`;
+}
+
+function renderOrders(host){
+  host.innerHTML = `
+    <div class="topbar">
+      <div class="brand">G<span>Top</span></div>
+    </div>
+    <div class="section-title">طلباتي</div>
+    <div class="recent-list" id="ordersList">
+      ${state.orders.length ? state.orders.map(orderRowHtml).join('') : '<div class="empty">لا توجد طلبات بعد، ابدأ الشحن الآن!</div>'}
+    </div>
+  `;
+  bindOrderRows(host);
+}
+
+function renderOrderDetail(host, order){
+  const st = order.orderStatus || 'pending';
+  const steps = [
+    {key:'created', label:'تم إنشاء الطلب', done:true},
+    {key:'pending', label:'قيد المعالجة', done: st==='pending' || st==='completed'},
+    {key:'done', label: st==='rejected' ? 'مرفوض' : 'تم الشحن', done: st==='completed' || st==='rejected'}
+  ];
+
+  host.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" id="backBtn">→</button>
+      <div class="brand">G<span>Top</span></div>
+      <span></span>
+    </div>
+    <div class="screen">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="code-chip mono">${order.orderId||''}</span>
+          <span class="badge ${st}">${st==='completed' ? 'تم الشحن' : st==='rejected' ? 'مرفوض' : 'قيد المعالجة'}</span>
+        </div>
+        <div style="font-weight:700;font-size:16px;">${escapeHtml(order.gameName||'')}</div>
+        <div style="color:var(--text-2);font-size:13px;margin-top:2px;">${escapeHtml(order.packageName||'')}</div>
+        <div style="border-top:1px solid var(--border);margin:14px 0;padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-2);">
+          <div>Player ID: <span class="mono" style="color:var(--text)">${escapeHtml(order.playerId||'')}</span></div>
+          <div>السعر: <span style="color:var(--text)">${order.price||''} جنيه</span></div>
+          <div>حالة الدفع: <span style="color:${order.paymentStatus==='submitted' ? 'var(--success)' : 'var(--warning)'};">${order.paymentStatus==='submitted' ? 'تم إرسال بيانات التحويل' : 'في انتظار الدفع'}</span></div>
+          ${order.paymentSenderNumber ? `<div>الرقم المحوّل منه: <span class="mono" style="color:var(--text)">${escapeHtml(order.paymentSenderNumber)}</span></div>` : ''}
+          ${order.paymentStatus!=='submitted' && order.orderStatus!=='completed' ? `<button class="btn-primary" id="openPayment" style="margin-top:8px;">إكمال الدفع</button>` : ''}
+          ${order.adminNote ? `<div>ملاحظة الإدارة: <span style="color:var(--text)">${escapeHtml(order.adminNote)}</span></div>` : ''}
+        </div>
+      </div>
+      <div class="section-title" style="padding:0;">تتبع الطلب</div>
+      <div class="timeline">
+        ${steps.map((s,i)=>`
+          <div class="tl-step">
+            <div class="tl-dot-col">
+              <div class="tl-dot ${s.done ? 'active' : ''}"></div>
+              ${i<steps.length-1 ? `<div class="tl-line ${steps[i+1].done ? 'active' : ''}"></div>` : ''}
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">${s.label}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('backBtn').onclick=()=>{
+    setView('orders');
+  };
+
+  const openPayment = document.getElementById('openPayment');
+  if(openPayment){
+    openPayment.onclick=()=>{
+      state.pendingPayment = {
+        firebaseId: order.id,
+        orderId: order.orderId,
+        gameName: order.gameName,
+        packageName: order.packageName,
+        price: order.price,
+        playerId: order.playerId,
+        gameImage: order.gameImage||''
+      };
+      setView('payment', state.pendingPayment);
+    };
+  }
+}
+
+function renderNotifs(host){
+  host.innerHTML = `
+    <div class="topbar">
+      <div class="brand">G<span>Top</span></div>
+    </div>
+    <div class="section-title">الإشعارات</div>
+    <div class="recent-list">
+      ${state.notifications.length ? state.notifications.map(n=>`
+        <div class="card" style="text-align:right;">
+          <div style="font-weight:700;font-size:14px;">${escapeHtml(n.title||'')}</div>
+          <div style="color:var(--text-2);font-size:13px;margin-top:4px;">${escapeHtml(n.message||'')}</div>
+        </div>
+      `).join('') : '<div class="empty">لا توجد إشعارات حتى الآن</div>'}
+    </div>
+  `;
+  markAllNotificationsRead();
+}
+
+function renderAccount(host){
+  const p = state.profile || {};
+  const totalOrders = state.orders.length;
+  const totalSpent = state.orders.filter(o=>o.orderStatus==='completed').reduce((s,o)=>s+(o.price||0),0);
+
+  host.innerHTML = `
+    <div class="topbar">
+      <div class="brand">G<span>Top</span></div>
+    </div>
+    <div class="screen">
+      <div class="card" style="text-align:center;margin-bottom:18px;">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:24px;font-weight:800;color:var(--primary);">${(p.name||'?')[0]}</div>
+        <div style="font-weight:700;font-size:16px;">${escapeHtml(p.name||'')}</div>
+        <div style="color:var(--text-2);font-size:13px;">${escapeHtml(state.user.email||'')}</div>
+        <div style="display:flex;justify-content:center;gap:22px;margin-top:16px;">
+          <div>
+            <div style="font-weight:800;">${totalOrders}</div>
+            <div style="font-size:11px;color:var(--text-2);">الطلبات</div>
+          </div>
+          <div>
+            <div style="font-weight:800;">${totalSpent}</div>
+            <div style="font-size:11px;color:var(--text-2);">إجمالي المشتريات</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:18px;text-align:center;">
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">🕐 مواعيد العمل</div>
+        <div style="color:var(--text-2);font-size:13px;line-height:1.9;">
+          نستقبل طلباتكم كل أيام الأسبوع<br>
+          من الساعة 9 صباحًا حتى 9 مساءً<br>
+          إذا قمت بعمل طلب في وقت غير مواعيد العمل لا تقلقوا سيتم شحن الطلب في بداية وقت العمل
+        </div>
+      </div>
+      <button class="btn-outline" id="helpBtn" style="margin-bottom:5px;">🆘 مركز المساعدة</button>
+      <a class="telegram-link" href="${TELEGRAM_CHANNEL_URL}" target="_blank">
+        📱 قناة التليجرام - لإثبات الشحن فقط
+      </a>
+      <button class="btn-outline" id="goOrders" style="margin-top:10px;margin-bottom:10px;">طلباتي</button>
+      <button class="btn-outline" id="resetPass" style="margin-bottom:10px;">تغيير كلمة المرور</button>
+      <button class="btn-outline" id="logout" style="color:var(--danger);">تسجيل الخروج</button>
+    </div>
+  `;
+
+  document.getElementById('helpBtn').onclick=()=>{ setView('help'); };
+  document.getElementById('goOrders').onclick=()=>{ setView('orders'); };
+  document.getElementById('resetPass').onclick=async()=>{
+    try{
+      await sendPasswordResetEmail(auth, state.user.email);
+      toast('تم إرسال رابط تغيير كلمة المرور إلى بريدك');
+    }catch(e){
+      toast('تعذر إرسال الرابط');
+    }
+  };
+  document.getElementById('logout').onclick=async()=>{
+    await signOut(auth);
+  };
+}
+
+function renderHelp(host){
+  host.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" id="backBtn">→</button>
+      <div class="brand">G<span>Top</span></div>
+      <span></span>
+    </div>
+    <div class="screen">
+      <div class="section-title" style="padding:0;margin-bottom:16px;">مركز المساعدة</div>
+      <div class="help-options">
+        <button class="help-option" id="shippingIssue">
+          <span class="icon">📦</span>
+          <div class="text">
+            <div class="title">مشكلة في الشحن</div>
+            <div class="desc">لم يتم شحن طلبك أو تأخر</div>
+          </div>
+        </button>
+        <button class="help-option" id="paymentIssue">
+          <span class="icon">💳</span>
+          <div class="text">
+            <div class="title">مشكلة في الدفع</div>
+            <div class="desc">مشاكل في التحويل أو تأكيد الدفع</div>
+          </div>
+        </button>
+        <button class="help-option" id="accountIssue">
+          <span class="icon">👤</span>
+          <div class="text">
+            <div class="title">مشكلة في الحساب</div>
+            <div class="desc">تسجيل الدخول أو كلمة المرور</div>
+          </div>
+        </button>
+        <button class="help-option" id="otherIssue">
+          <span class="icon">💬</span>
+          <div class="text">
+            <div class="title">استفسار آخر</div>
+            <div class="desc">أي استفسار أو مشكلة أخرى</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('backBtn').onclick=()=>{
+    setView('account');
+  };
+
+  document.getElementById('shippingIssue').onclick=()=>{
+    setView('helpForm', {type:'shipping', title:'مشكلة في الشحن'});
+  };
+
+  document.getElementById('paymentIssue').onclick=()=>{
+    setView('helpForm', {type:'payment', title:'مشكلة في الدفع'});
+  };
+
+  document.getElementById('accountIssue').onclick=()=>{
+    setView('helpForm', {type:'account', title:'مشكلة في الحساب'});
+  };
+
+  document.getElementById('otherIssue').onclick=()=>{
+    setView('helpForm', {type:'other', title:'استفسار آخر'});
+  };
+}
+
+function renderHelpForm(host, {type, title}){
+  host.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" id="backBtn">→</button>
+      <div class="brand">G<span>Top</span></div>
+      <span></span>
+    </div>
+    <div class="screen">
+      <div class="section-title" style="padding:0;margin-bottom:16px;">${title}</div>
+      ${type==='shipping' ? `
+        <div class="field">
+          <label>رقم الطلب</label>
+          <input id="orderId" placeholder="مثال: GT-20240101-123456">
+        </div>
+      ` : ''}
+      <div class="field">
+        <label>وصف المشكلة</label>
+        <textarea id="problemDesc" placeholder="اشرح مشكلتك بالتفصيل..."></textarea>
+      </div>
+      <div class="error-msg" id="err"></div>
+      <button class="btn-primary" id="sendHelp">إرسال</button>
+    </div>
+  `;
+
+  document.getElementById('backBtn').onclick=()=>{
+    setView('help');
+  };
+
+  document.getElementById('sendHelp').onclick = async()=>{
+    const orderId = document.getElementById('orderId')?.value.trim() || '';
+    const problemDesc = document.getElementById('problemDesc').value.trim();
+    const errEl = document.getElementById('err');
+
+    if(type==='shipping' && !orderId){
+      errEl.textContent = 'من فضلك أدخل رقم الطلب';
+      return;
+    }
+    if(!problemDesc){
+      errEl.textContent = 'من فضلك اكتب وصف المشكلة';
+      return;
+    }
+
+    errEl.textContent='';
+    const btn = document.getElementById('sendHelp');
+    btn.disabled = true;
+    btn.textContent = 'جارِ الإرسال...';
+
+    try{
+      const helpText = 
+        '🆘 طلب مساعدة\n\n' +
+        'النوع: ' + title + '\n' +
+        'العميل: ' + (state.profile?.name || '') + '\n' +
+        'البريد: ' + (state.user.email || '') + '\n' +
+        (orderId ? 'رقم الطلب: ' + orderId + '\n' : '') +
+        'المشكلة: ' + problemDesc;
+
+      fetch(`https://api.telegram.org/bot${HELP_BOT_TOKEN}/sendMessage`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          chat_id: HELP_CHAT_ID,
+          text: helpText,
+          parse_mode:'HTML'
+        })
+      }).catch(err => console.log('Help Telegram error:', err));
+
+      toast('تم إرسال مشكلتك بنجاح');
+      
+      setTimeout(()=>{
+        setView('account');
+      },700);
+    }catch(e){
+      console.error('HELP ERROR:', e);
+      errEl.textContent = 'حدث خطأ أثناء الإرسال، حاول مرة أخرى';
+      btn.disabled = false;
+      btn.textContent = 'إرسال';
+    }
+  };
+}
+
+function escapeHtml(str=''){
+  return String(str).replace(/[&<>"']/g, c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+onAuthStateChanged(auth, async(user)=>{
+  if(state.unsubOrders){ state.unsubOrders(); state.unsubOrders=null; }
+  if(state.unsubNotifs){ state.unsubNotifs(); state.unsubNotifs=null; }
+  if(state.unsubGames){ state.unsubGames(); state.unsubGames=null; }
+  if(state.unsubPackages){ state.unsubPackages(); state.unsubPackages=null; }
+
+  if(user){
+    state.user = user;
+    try{
+      const ref = doc(db,'users',user.uid);
+      const snap = await getDoc(ref);
+      if(!snap.exists()){
+        await setDoc(ref, {
+          uid:user.uid,
+          name: user.displayName||'',
+          email: user.email,
+          createdAt: serverTimestamp(),
+          status:'active'
+        });
+        state.profile = {name: user.displayName||'', email: user.email};
+      }else{
+        state.profile = snap.data();
+      }
+    }catch(e){
+      console.warn('profile load failed', e);
+      state.profile = {name: user.displayName||''};
+    }
+    renderShell();
+  }else{
+    state.user = null;
+    state.profile = null;
+    state.orders = [];
+    state.notifications = [];
+    state.pendingPayment = null;
+    renderAuth();
+  }
+});
+
+</script>
+
+</body>
+</html>
